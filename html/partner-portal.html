@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Portal | AFC Executive Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Black and Gold Theme adapted for executive rigor */
+            --c-primary-dark: #1A1A1A; /* Near Black */
+            --c-primary: #333333;     /* Dark Grey */
+            --c-primary-light: #666666; /* Medium Grey for text */
+            --c-background: #F0F0F0;  /* Off-White Background */
+            --c-card-bg: #FFFFFF;     /* White Card Background */
+            --c-accent-gold: #DAA520; /* Goldenrod Gold for highlights */
+            --c-accent-green: #10B981; /* Emerald Green (Growth/Success) */
+            --c-accent-blue: #3B82F6; /* Medium Blue (Trust/Calm) */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--c-background);
+            color: var(--c-primary-dark);
+            line-height: 1.6;
+        }
+        h1, h2, h3 {
+            font-weight: 800;
+        }
+        .header-gradient {
+            background: linear-gradient(90deg, var(--c-primary-dark) 0%, var(--c-primary) 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            max-height: 400px;
+        }
+        .metric-value {
+            color: var(--c-accent-gold);
+        }
+        .metric-bar {
+            background-color: var(--c-accent-blue);
+            height: 8px;
+            border-radius: 4px;
+            transition: width 0.5s ease-out;
+        }
+        .link-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            font-weight: 700;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .link-button:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-gradient py-6 text-white">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <h1 class="text-4xl font-extrabold" style="color: var(--c-accent-gold);">AFC Partner Dashboard</h1>
+            <p class="text-xl mt-1" style="color: var(--c-secondary);">Project U: Quantifiable Impact & Structural Assurance</p>
+        </div>
+    </header>
+
+    <main class="py-12">
+        <div class="container mx-auto px-6 max-w-6xl">
+            
+            <!-- 1. METRICS DASHBOARD -->
+            <section class="mb-12 p-8 rounded-2xl card-shadow" style="background-color: var(--c-card-bg);">
+                <h2 class="text-3xl font-extrabold mb-6" style="color: var(--c-primary-dark);">Resilience Dividend Tracker</h2>
+                <p class="text-gray-700 mb-8 max-w-4xl">
+                    This interactive dashboard provides real-time analysis of the three core metrics that define Project U's Return on Investment (ROI): Attendance, Discipline Reduction, and Academic Focus.
+                </p>
+
+                <!-- Metric Selector -->
+                <div class="flex justify-start mb-8">
+                    <select id="metric-selector" class="p-3 border rounded-lg font-semibold" style="border-color: var(--c-accent-gold); color: var(--c-primary);">
+                        <option value="attendance" selected>1. Attendance Stabilization (95% Goal)</option>
+                        <option value="discipline">2. Disciplinary Reduction (Impulse Control)</option>
+                        <option value="focus">3. Cognitive Bandwidth (Academic Focus)</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Stat Card -->
+                    <div class="lg:col-span-1 p-6 rounded-xl border" style="border-color: var(--c-accent-gold);">
+                        <h3 id="stat-title" class="text-xl font-bold mb-4" style="color: var(--c-primary);">CURRENT STATUS</h3>
+                        <p id="stat-value" class="text-5xl font-extrabold mb-3 metric-value">90.0%</p>
+                        <p id="stat-description" class="text-gray-700">Attendance currently stands at 90%. Project U targets the remaining 5% by mitigating trauma-induced anxiety and social fear.</p>
+                        
+                        <div class="mt-4">
+                            <p class="text-xs font-semibold" style="color: var(--c-accent-blue);">Target Completion</p>
+                            <div class="w-full bg-gray-200 rounded-full mt-1">
+                                <div id="progress-bar" class="metric-bar" style="width: 95%; background-color: var(--c-accent-blue);"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart Container -->
+                    <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-xl">
+                        <div class="chart-container">
+                            <canvas id="impactChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. DOCUMENTATION AND STRATEGY -->
+            <section class="mb-12 p-8 rounded-2xl card-shadow" style="background-color: var(--c-card-bg);">
+                <h2 class="text-3xl font-extrabold mb-6" style="color: var(--c-primary-dark);">Structural & Contractual Assurance</h2>
+                <p class="text-gray-700 mb-8 max-w-4xl">
+                    Our partnerships provide clients with maximum structural security, ensuring compliance and fidelity. Click to access key documents.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Link 1: SOW/Contract -->
+                    <a href="contract-sow.html" class="link-button flex-col text-white" style="background-color: var(--c-primary);">
+                        <span class="text-3xl mb-1">📝</span>
+                        <span class="text-lg">Statement of Work (SOW)</span>
+                        <span class="text-xs font-normal" style="color: var(--c-secondary);">Detailed Scope & Billing</span>
+                    </a>
+                    <!-- Link 2: Curriculum IP -->
+                    <a href="curriculum-framework.html" class="link-button flex-col text-white" style="background-color: var(--c-accent-gold);">
+                        <span class="text-3xl mb-1">🧠</span>
+                        <span class="text-lg">Curriculum Framework IP</span>
+                        <span class="text-xs font-normal" style="color: var(--c-primary-dark);">8-Week Content & Fidelity Protocols</span>
+                    </a>
+                    <!-- Link 3: Organizational Structure -->
+                    <a href="#team" class="link-button flex-col text-white" style="background-color: var(--c-accent-blue);">
+                        <span class="text-3xl mb-1">🛡️</span>
+                        <span class="text-lg">Organizational Structure</span>
+                        <span class="text-xs font-normal" style="color: var(--c-primary-dark);">WBE/MBE Status & Fiduciary Links</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 3. ORGANIZATIONAL STRUCTURE DIAGRAM -->
+            <section id="team" class="p-8 rounded-2xl card-shadow" style="background-color: var(--c-card-bg);">
+                <h2 class="text-3xl font-extrabold mb-12 text-center" style="color: var(--c-primary-dark);">Our Executive Partnership</h2>
+
+                <div class="flex flex-col items-center space-y-8">
+                    <!-- Top Box: Program/Execution (AFC) -->
+                    <div class="flow-box w-full md:w-1/2 p-6 text-center border-2" style="border-color: var(--c-primary-light);">
+                        <h3 class="font-bold text-xl" style="color: var(--c-primary-dark);">Advocates For Change (AFC)</h3>
+                        <span class="block font-normal text-gray-600 text-sm mt-1">Program Delivery & Credibility (Carlton Washington)</span>
+                    </div>
+
+                    <!-- Connectors -->
+                    <div class="flex justify-center w-full md:w-3/4">
+                        <div class="w-1/2 flex justify-center"><span class="flow-arrow">&#8595;</span></div>
+                        <div class="w-1/2 flex justify-center"><span class="flow-arrow">&#8595;</span></div>
+                    </div>
+
+                    <!-- Bottom Boxes: Strategy and Finance -->
+                    <div class="flex flex-col md:flex-row justify-center w-full lg:w-3/4 gap-6">
+                        <div class="flow-box w-full md:w-1/2 p-6 border-2" style="border-color: var(--c-accent-gold);">
+                            <h3 class="font-bold text-xl" style="color: var(--c-accent-gold);">Revel Strategy Consulting</h3>
+                            <span class="block font-normal text-gray-600 text-sm mt-1">Strategy & IP (Kamila Ahmad)</span>
+                            <span class="block text-xs mt-2" style="color: var(--c-primary);">Oversees curriculum fidelity and long-term scaling.</span>
+                        </div>
+                        <div class="flow-box w-full md:w-1/2 p-6 border-2" style="border-color: var(--c-primary-light);">
+                            <h3 class="font-bold text-xl" style="color: var(--c-primary);">Baus Haus Networks</h3>
+                            <span class="block font-normal text-gray-600 text-sm mt-1">Financial Oversight (Sarey Kunthea)</span>
+                            <span class="block text-xs mt-2" style="color: var(--c-primary);">Ensures rigorous budget compliance and WBE/MBE leveraging.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="py-6 mt-12" style="background-color: var(--c-primary-dark);">
+        <div class="container mx-auto px-4 max-w-6xl text-center">
+            <p class="text-sm" style="color: var(--c-secondary);">Project U - Advocates For Change. Curriculum Designed by Revel Strategy Consulting.</p>
+        </div>
+    </footer>
+
+    <script>
+        const data = {
+            attendance: {
+                title: "Attendance: Achieving the 95% Target",
+                description: "Attendance currently stands at a robust 90%. Project U targets the remaining 5% by aggressively reducing trauma-induced absenteeism and enhancing perceived safety.",
+                stat: "90.0%",
+                labels: ['Current 90% Base', 'Target 5% Increase'],
+                data: [90, 5],
+                type: 'doughnut',
+                progress: 90 / 95 * 100 // 94.7%
+            },
+            discipline: {
+                title: "Discipline: Incident Reduction Target",
+                description: "The pilot targets a 15%+ reduction in impulse-driven incidents by equipping students with physical self-calming tools, shifting cognitive energy from survival to learning.",
+                stat: "15% +",
+                labels: ['Incidents (Pre-Pilot)', 'Incidents (Post-Pilot Target)'],
+                data: [50, 42],
+                type: 'bar',
+                progress: 100 // Max progress for bar comparison
+            },
+            focus: {
+                title: "Academic Focus: Cognitive Bandwidth",
+                description: "By stabilizing the student's internal climate, we project a significant increase in their cognitive bandwidth, resulting in improved engagement, less distraction, and better academic readiness.",
+                stat: "50% ↑",
+                labels: ['Distraction/Survival Focus', 'Learning/Engagement Focus'],
+                data: [50, 50],
+                type: 'doughnut',
+                progress: 50
+            }
+        };
+
+        let chartInstance = null; 
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const primaryColor = 'rgba(51, 51, 51, 1)'; 
+            const accentColor = 'rgba(218, 165, 32, 1)'; 
+            const grayColor = 'rgba(170, 170, 170, 1)';
+            const primaryLight = 'rgba(102, 102, 102, 0.7)';
+            
+            const metricSelector = document.getElementById('metric-selector');
+            const statTitle = document.getElementById('stat-title');
+            const statValue = document.getElementById('stat-value');
+            const statDescription = document.getElementById('stat-description');
+            const progressBar = document.getElementById('progress-bar');
+            const chartCtx = document.getElementById('impactChart');
+
+            const tooltipPlugin = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                } else {
+                                    return label;
+                                }
+                            }
+                        },
+                        backgroundColor: primaryColor, 
+                        titleColor: 'white',
+                        bodyColor: 'white'
+                    },
+                    legend: {
+                        display: false
+                    }
+                }
+            };
+            
+            const processLabel = (label) => {
+                if (label.length > 16) {
+                    const words = label.split(' ');
+                    const lines = [];
+                    let currentLine = '';
+                    words.forEach(word => {
+                        if ((currentLine + ' ' + word).trim().length > 16) {
+                            lines.push(currentLine.trim());
+                            currentLine = word;
+                        } else {
+                            currentLine = (currentLine + ' ' + word).trim();
+                        }
+                    });
+                    lines.push(currentLine.trim());
+                    return lines;
+                }
+                return label;
+            };
+
+            function updateChart(metricKey) {
+                const metric = data[metricKey];
+                
+                statTitle.innerText = metric.title;
+                statValue.innerText = metric.stat;
+                statDescription.innerText = metric.description;
+                
+                // Update Progress Bar (for visual consistency, even if not true percentage)
+                progressBar.style.width = metric.progress + '%';
+                
+                if (chartInstance) {
+                    chartInstance.destroy();
+                }
+
+                if (metric.type === 'doughnut') {
+                    chartInstance = new Chart(chartCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: metric.labels,
+                            datasets: [{
+                                data: metric.data,
+                                backgroundColor: [accentColor, grayColor],
+                                borderColor: [accentColor, grayColor],
+                                borderWidth: 1,
+                                hoverOffset: 4
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            cutout: '70%',
+                            ...tooltipPlugin,
+                            plugins: {
+                                ...tooltipPlugin.plugins,
+                                title: {
+                                    display: true,
+                                    text: `Baseline Data: ${metric.data[0]}%`,
+                                    position: 'bottom',
+                                    font: { size: 16, weight: 'bold' },
+                                    color: primaryColor,
+                                    padding: { top: 20 }
+                                }
+                            }
+                        }
+                    });
+                } else if (metric.type === 'bar') {
+                    const processedLabels = metric.labels.map(processLabel);
+                    chartInstance = new Chart(chartCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: processedLabels,
+                            datasets: [{
+                                label: 'Incidents/Focus',
+                                data: metric.data,
+                                backgroundColor: [primaryLight, accentColor],
+                                borderColor: [primaryLight, accentColor],
+                                borderWidth: 1,
+                                borderRadius: 5
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: { beginAtZero: true, ticks: { color: primaryColor }, grid: { color: 'rgba(0, 0, 0, 0.1)' } },
+                                x: { ticks: { color: primaryColor }, grid: { color: 'rgba(0, 0, 0, 0.1)' } }
+                            },
+                            ...tooltipPlugin
+                        }
+                    });
+                }
+            }
+
+            // Event Listener for Metric Selector
+            metricSelector.addEventListener('change', (e) => {
+                updateChart(e.target.value);
+            });
+
+            // Initial load
+            updateChart('attendance');
+        });
+    </script>
+</body>
+</html>

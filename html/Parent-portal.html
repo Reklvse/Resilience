@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Portal | Project U Resilience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Black and Gold Theme adapted for reassurance */
+            --c-primary-dark: #1A1A1A; /* Near Black */
+            --c-primary: #333333;     /* Dark Grey */
+            --c-primary-light: #666666; /* Medium Grey for text */
+            --c-background: #F0F0F0;  /* Off-White Background */
+            --c-card-bg: #FFFFFF;     /* White Card Background */
+            --c-accent-gold: #DAA520; /* Goldenrod Gold for highlights */
+            --c-accent-green: #10B981; /* Emerald Green (Growth/Success) */
+            --c-accent-blue: #3B82F6; /* Medium Blue (Trust/Calm) */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--c-background);
+            color: var(--c-primary-dark);
+            line-height: 1.6;
+        }
+        h1, h2, h3 {
+            font-weight: 800;
+        }
+        .header-gradient {
+            background: linear-gradient(90deg, var(--c-primary-dark) 0%, var(--c-primary) 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .icon-feature {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+        .tab-btn.active {
+            background-color: var(--c-accent-blue);
+            color: white !important;
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
+        }
+        .dynamic-content {
+            min-height: 250px;
+            transition: opacity 0.3s ease;
+        }
+        .result-card:hover {
+            cursor: pointer;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--c-accent-blue);
+            cursor: pointer;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-gradient py-6 text-white">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h1 class="text-4xl font-extrabold" style="color: var(--c-accent-gold);">Project U: Parent Portal</h1>
+            <p class="text-xl mt-1" style="color: var(--c-secondary);">Your Partner in Building Unshakeable Competence</p>
+        </div>
+    </header>
+
+    <main class="py-12">
+        <div class="container mx-auto px-6 max-w-4xl">
+
+            <!-- Welcome/Introduction -->
+            <section class="mb-8 text-center">
+                <p class="text-2xl font-extrabold mb-4" style="color: var(--c-primary);">Welcome, Partners in Progress!</p>
+                <p class="text-gray-700 text-lg max-w-3xl mx-auto">
+                    We are here to stabilize your child's emotional world. Project U equips students with the internal tools to manage pressure, ensuring they can focus on learning, making safe choices, and communicating effectively at home.
+                </p>
+            </section>
+
+            <!-- CO-REGULATION LOG SECTION -->
+            <section class="mb-12 p-8 rounded-2xl card-shadow" style="background-color: var(--c-card-bg);">
+                <h2 class="text-3xl font-extrabold mb-6" style="color: var(--c-primary-dark);">Home Resilience Log: Holistic Data</h2>
+                <p class="text-gray-700 mb-6">
+                    This log tracks your purposeful contribution to family stability. Your input is vital to optimize outcomes for all players in this process.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- LOG FORM -->
+                    <div class="space-y-4">
+                        <form id="parent-log-form" class="space-y-4 p-4 border rounded-lg" style="border-color: var(--c-accent-gold);">
+                            <h3 class="text-xl font-bold mb-4" style="color: var(--c-accent-gold);">Weekly QoL and Co-Regulation Check-in</h3>
+                            
+                            <!-- Date -->
+                            <div>
+                                <label for="log-date" class="block text-sm font-medium" style="color: var(--c-primary);">Date of Check-in</label>
+                                <input type="date" id="log-date" required class="mt-1 block w-full p-2 border rounded-md shadow-sm" style="border-color: var(--c-primary-light);">
+                            </div>
+
+                            <!-- QoL Metrics (Weekly Check-in) -->
+                            <div class="border-t pt-4 mt-4" style="border-color: var(--c-primary-light);">
+                                <h4 class="font-bold text-base mb-3" style="color: var(--c-primary-dark);">I. Home Structure & Nutrition Metrics (Weekly)</h4>
+                                <label for="meals-cooked" class="block text-sm font-medium" style="color: var(--c-primary);">Home Cooked Meals (Actual / Week)</label>
+                                <input type="number" id="meals-cooked" min="0" max="21" value="0" required class="mt-1 block w-full p-2 border rounded-md shadow-sm" style="border-color: var(--c-primary-light);">
+
+                                <label for="meals-family" class="block text-sm font-medium mt-3" style="color: var(--c-primary);">Family Meals Eaten Together (Actual / Week)</label>
+                                <input type="number" id="meals-family" min="0" max="21" value="0" required class="mt-1 block w-full p-2 border rounded-md shadow-sm" style="border-color: var(--c-primary-light);">
+                                
+                                <label for="goal-home-meals" class="block text-sm font-medium mt-3" style="color: var(--c-primary);">Goal: Home Cooked Meals (Target / Week)</label>
+                                <input type="number" id="goal-home-meals" min="0" max="21" value="7" class="mt-1 block w-full p-2 border rounded-md shadow-sm" style="border-color: var(--c-primary-light);">
+                            </div>
+
+                            <!-- Context and Goals -->
+                            <div class="border-t pt-4 mt-4" style="border-color: var(--c-primary-light);">
+                                <h4 class="font-bold text-base mb-3" style="color: var(--c-primary-dark);">II. Personal & Scholar Goals</h4>
+                                
+                                <label for="personal-goal" class="block text-sm font-medium" style="color: var(--c-primary);">Personal Goal for the Week (Self-Care/Stability)</label>
+                                <textarea id="personal-goal" rows="1" class="mt-1 block w-full p-2 border rounded-md shadow-sm" placeholder="Example: Meditate 15 minutes, or, Call my therapist." style="border-color: var(--c-primary-light);"></textarea>
+
+                                <label for="scholar-goal" class="block text-sm font-medium mt-3" style="color: var(--c-primary);">Goal for Scholar this Week (Specific behavior/skill)</label>
+                                <textarea id="scholar-goal" rows="1" class="mt-1 block w-full p-2 border rounded-md shadow-sm" placeholder="Example: Use 90-Second Reset one time instead of yelling." style="border-color: var(--c-primary-light);"></textarea>
+
+                                <label for="habit-change" class="block text-sm font-medium mt-3" style="color: var(--c-primary);">Key Habit Change (What small change will help you excel?)</label>
+                                <textarea id="habit-change" rows="1" class="mt-1 block w-full p-2 border rounded-md shadow-sm" placeholder="Example: Prep dinner ingredients the night before." style="border-color: var(--c-primary-light);"></textarea>
+                            </div>
+                            
+                            <!-- Holistic Fulfillment Metrics (NEW) -->
+                            <div class="border-t pt-4 mt-4" style="border-color: var(--c-accent-green);">
+                                <h4 class="font-bold text-base mb-3" style="color: var(--c-accent-green);">III. Holistic Fulfillment Metrics (Qualitative Ratings)</h4>
+
+                                <div>
+                                    <label for="felt-purpose" class="block text-sm font-medium mb-2" style="color: var(--c-primary);">1. Felt Purposefulness (1=Low contribution, 10=High purpose)</label>
+                                    <input type="range" id="felt-purpose" min="1" max="10" value="5" class="w-full">
+                                    <div class="flex justify-between text-xs mt-1" style="color: var(--c-primary-light);">
+                                        <span>1 (Low)</span>
+                                        <span>10 (High Purpose)</span>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label for="family-cohesion" class="block text-sm font-medium mb-2" style="color: var(--c-primary);">2. Family Cohesion (1=Isolated, 10=Highly connected)</label>
+                                    <input type="range" id="family-cohesion" min="1" max="10" value="5" class="w-full">
+                                    <div class="flex justify-between text-xs mt-1" style="color: var(--c-primary-light);">
+                                        <span>1 (Isolated)</span>
+                                        <span>10 (Cohesive)</span>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label for="overall-fulfillment" class="block text-sm font-medium mb-2" style="color: var(--c-primary);">3. Overall Fulfillment (1=Unfulfilling, 10=Transformative)</label>
+                                    <input type="range" id="overall-fulfillment" min="1" max="10" value="5" class="w-full">
+                                    <div class="flex justify-between text-xs mt-1" style="color: var(--c-primary-light);">
+                                        <span>1 (Low)</span>
+                                        <span>10 (Transformative)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+
+                            <!-- Co-Regulation Metrics (Incident Tracking) -->
+                            <div class="border-t pt-4 mt-4" style="border-color: var(--c-primary-light);">
+                                <h4 class="font-bold text-base mb-3" style="color: var(--c-primary-dark);">IV. Co-Regulation Data (Recent Incident)</h4>
+                                
+                                <div>
+                                    <label for="child-escalation" class="block text-sm font-medium mb-2" style="color: var(--c-primary);">1. Child's Initial Escalation (1=Calm, 10=Crisis)</label>
+                                    <input type="range" id="child-escalation" min="1" max="10" value="5" class="w-full">
+                                    <div class="flex justify-between text-xs mt-1" style="color: var(--c-primary-light);">
+                                        <span>1 (Low Stress)</span>
+                                        <span>10 (High Crisis)</span>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label for="parent-action" class="block text-sm font-medium" style="color: var(--c-primary);">2. Your Co-Regulation Action:</label>
+                                    <select id="parent-action" required class="mt-1 block w-full p-2 border rounded-md shadow-sm" style="border-color: var(--c-primary-light);">
+                                        <option value="">Select Action Taken</option>
+                                        <option value="Modelled Calm">Modelled Calm (Lowered voice, slowed speech)</option>
+                                        <option value="Boundary Set">Set/Modeled a Firm Boundary</option>
+                                        <option value="Used Protocol">Used 3-Step Conflict Protocol</option>
+                                        <option value="Ignored/Escalated">Ignored or Accidentally Escalated</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label for="outcome" class="block text-sm font-medium mb-2" style="color: var(--c-primary);">3. Outcome (Did the situation improve? 1=Worse, 10=Resolved)</label>
+                                    <input type="range" id="outcome" min="1" max="10" value="5" class="w-full">
+                                    <div class="flex justify-between text-xs mt-1" style="color: var(--c-primary-light);">
+                                        <span>1 (Worse)</span>
+                                        <span>10 (Resolved)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <button type="submit" class="w-full text-white font-semibold py-3 rounded-md transition hover:opacity-90" style="background-color: var(--c-accent-blue);">
+                                Log Co-Regulation Data
+                            </button>
+                            <p id="log-message" class="text-center text-xs pt-2" style="color: var(--c-accent-gold);"></p>
+                        </form>
+                    </div>
+
+                    <!-- LOG HISTORY -->
+                    <div class="space-y-4 p-4 border rounded-lg" style="border-color: var(--c-primary-light);">
+                        <h3 class="text-xl font-bold" style="color: var(--c-primary);">Recent Home Log</h3>
+                        <div id="parent-log-history" class="space-y-3 max-h-96 overflow-y-auto">
+                            <p class="text-center text-gray-500 text-sm">No parent entries saved yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INTERACTIVE TABS -->
+            <section class="mb-12">
+                <div class="flex justify-center flex-wrap gap-3 mb-6">
+                    <button id="tab-summary" class="tab-btn active px-6 py-2 rounded-full font-semibold transition" style="background-color: var(--c-accent-blue); color: white;">Program Summary</button>
+                    <button id="tab-home-guide" class="tab-btn px-6 py-2 rounded-full font-semibold transition" style="background-color: white; color: var(--c-primary);">Home Application Guide</button>
+                    <button id="tab-workshops" class="tab-btn px-6 py-2 rounded-full font-semibold transition" style="background-color: white; color: var(--c-primary);">Wellness Workshops</button>
+                </div>
+
+                <div id="content-container" class="dynamic-content p-8 rounded-2xl card-shadow" style="background-color: var(--c-card-bg);">
+                    <!-- Content will be rendered here -->
+                </div>
+            </section>
+
+            <!-- RESULTS CARDS (Now clickable triggers for Home Guide) -->
+            <section class="mb-12">
+                <h2 class="text-3xl font-extrabold mb-6 text-center" style="color: var(--c-accent-gold);">The Resilience Dividend: Click to Apply</h2>
+                <p class="text-gray-700 text-center mb-8">
+                    Select a result to see concrete tips on how to support your child's new skills at home.
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-6 text-center">
+                    
+                    <!-- Result 1: Emotional Stability -->
+                    <div id="result-stability" data-guide="stability" class="result-card p-6 rounded-xl border card-shadow transition" style="border-color: var(--c-accent-green);">
+                        <div class="icon-feature mx-auto" style="background-color: var(--c-accent-green);">🧘</div>
+                        <h3 class="text-xl font-bold" style="color: var(--c-primary-dark);">Emotional Stability</h3>
+                        <p class="text-sm text-gray-600 mt-2">
+                            Fewer emotional meltdowns; your child learns the 90-Second Reset Protocol.
+                        </p>
+                    </div>
+
+                    <!-- Result 2: Clear Communication -->
+                    <div id="result-communication" data-guide="communication" class="result-card p-6 rounded-xl border card-shadow transition" style="border-color: var(--c-accent-blue);">
+                        <div class="icon-feature mx-auto" style="background-color: var(--c-accent-blue);">📢</div>
+                        <h3 class="text-xl font-bold" style="color: var(--c-primary-dark);">Clear Communication</h3>
+                        <p class="text-sm text-gray-600 mt-2">
+                            They use the 3-Step Conflict Protocol to express themselves clearly, reducing arguments.
+                        </p>
+                    </div>
+
+                    <!-- Result 3: Stronger Boundaries -->
+                    <div id="result-boundaries" data-guide="boundaries" class="result-card p-6 rounded-xl border card-shadow transition" style="border-color: var(--c-accent-gold);">
+                        <div class="icon-feature mx-auto" style="background-color: var(--c-accent-gold);">🛡️</div>
+                        <h3 class="text-xl font-bold" style="color: var(--c-primary-dark);">Stronger Boundaries</h3>
+                        <p class="text-sm text-gray-600 mt-2">
+                            They gain confidence to say 'No' respectfully and make safer, more responsible choices.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Partnership and Support -->
+            <section class="p-8 rounded-2xl shadow-xl text-center" style="background-color: var(--c-primary-dark); color: white;">
+                <h2 class="text-3xl font-extrabold mb-4" style="color: var(--c-accent-gold);">Partnership & Expert Support</h2>
+                <p class="mb-6" style="color: var(--c-secondary);">
+                    The strength of Project U is the expert support system behind it.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-6 text-left">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2" style="color: var(--c-accent-green);">Your Expert Team</h3>
+                        <ul class="list-none space-y-1 text-base" style="color: white;">
+                            <li>Kamila Ahmad: Curriculum & Wellness Lead (Revel Strategy)</li>
+                            <li>Carlton Washington: Program Delivery & Community Lead</li>
+                            <li>Financial Support: Backed by Baus Haus Networks</li>
+                        </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2" style="color: var(--c-accent-blue);">Contact & Confidentiality</h3>
+                        <p class="text-base" style="color: white;">
+                            We encourage participation in our Parent Wellness Workshops. For confidential support or questions, please contact your school's Climate Team.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="py-6 mt-12" style="background-color: var(--c-primary-dark);">
+        <div class="container mx-auto px-4 max-w-6xl text-center">
+            <p class="text-sm" style="color: var(--c-secondary);">Project U - Advocates For Change. Curriculum Designed by Revel Strategy Consulting.</p>
+        </div>
+    </footer>
+
+    <script>
+        var PARENT_STORAGE_KEY = 'project_u_parent_log';
+        var PRIMARY_COLOR = getComputedStyle(document.documentElement).getPropertyValue('--c-primary').trim();
+        var ACCENT_GOLD = getComputedStyle(document.documentElement).getPropertyValue('--c-accent-gold').trim();
+        var ACCENT_GREEN = getComputedStyle(document.documentElement).getPropertyValue('--c-accent-green').trim();
+        var ACCENT_BLUE = getComputedStyle(document.documentElement).getPropertyValue('--c-accent-blue').trim();
+
+        // --- DYNAMIC CONTENT DATA ---
+        var contentData = {
+            summary: `
+                <h3 class="text-2xl font-extrabold mb-4" style="color: ${ACCENT_GOLD};">Project U Program Overview</h3>
+                <p class="text-gray-700 mb-4">Project U's 8-Week Trauma-Informed Framework (Project U) provides two critical anchors to stabilize your child's emotional world:</p>
+                
+                <div class="grid md:grid-cols-2 gap-6 mt-6">
+                    <div>
+                        <h4 class="font-bold text-xl mb-2" style="color: ${ACCENT_GREEN};">Module I: Inner Calm (Somatic Regulation)</h4>
+                        <ul class="list-disc list-inside ml-4 text-gray-700">
+                            <li>Students learn the 90-Second Reset Protocol to calm their physical nervous system.</li>
+                            <li>They gain awareness by identifying their personal stress triggers.</li>
+                            <li>They practice setting respectful boundaries (Weeks 1-4).</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xl mb-2" style="color: ${ACCENT_BLUE};">Module II: Safe Connections (Structured Communication)</h4>
+                        <ul class="list-disc list-inside ml-4 text-gray-700">
+                            <li>Students master the 3-Step Conflict Protocol to resolve arguments logically.</li>
+                            <li>They learn validation techniques to de-escalate peers.</li>
+                            <li>They practice community repair and accountability (Weeks 5-8).</li>
+                        </ul>
+                    </div>
+                </div>
+            `,
+            guide_stability: `
+                <h3 class="text-2xl font-extrabold mb-4" style="color: ${ACCENT_GREEN};">Home Guide: Supporting Emotional Stability</h3>
+                <p class="text-gray-700 mb-4">Your child is learning the 90-Second Reset Protocol to stabilize their nervous system. You can support this skill through Co-Regulation:</p>
+                <ul class="list-none space-y-4 mt-4 text-gray-700">
+                    <li class="p-3 border-l-4 rounded-md" style="border-color: ${ACCENT_GREEN}; background-color: rgba(16, 185, 129, 0.05);">
+                        <strong>Model the Calm:</strong> When your child is escalated, do not match their tone. Lower your voice and speak slowly. Your regulated presence helps regulate theirs.
+                    </li>
+                    <li class="p-3 border-l-4 rounded-md" style="border-color: ${ACCENT_GREEN}; background-color: rgba(16, 185, 129, 0.05);">
+                        <strong>Suggest the Tool:</strong> Don't demand the reset. Ask, "I see your body is stressed. Do you want to try 90 seconds of breathing, or do you need space first?" Give them the <strong>choice</strong>.
+                    </li>
+                    <li class="p-3 border-l-4 rounded-md" style="border-color: ${ACCENT_GREEN}; background-color: rgba(16, 185, 129, 0.05);">
+                        <strong>Create a Calming Corner:</strong> Dedicate a small, quiet space (a chair, a corner of their room) where they can retreat when they feel their internal alarm bell ringing.
+                    </li>
+                </ul>
+            `,
+            guide_communication: `
+                <h3 class="text-2xl font-extrabold mb-4" style="color: ${ACCENT_BLUE};">Home Guide: Mastering Clear Communication</h3>
+                <p class="text-gray-700 mb-4">The 3-Step Conflict Protocol is designed to stop circular arguments. Encourage your child to use this structure when expressing needs to you:</p>
+                <ul class="list-none space-y-4 mt-4 text-gray-700">
+                    <li class="p-3 border-l-4 rounded-md" style="border-color: ${ACCENT_BLUE}; background-color: rgba(59, 130, 246, 0.05);">
+                        <strong>Listen for the Steps:</strong> If your child is yelling, calmly interrupt: "I can listen when you use the protocol. What are the <strong>facts</strong>?" (1. Fact, 2. Feeling, 3. Need).
+                    </li>
+                    <li class="p-3 border-l-4 rounded-md" style="border-color: ${ACCENT_BLUE}; background-color: rgba(59, 130, 246, 0.05);">
+                        <strong>Practice Validation:</strong> When they state their feeling, use the mirroring technique: "I hear you say you feel <em>frustrated</em> about the chores. Let's start there."
+                    </li>
+                    <li class="p-3 border-l-4 rounded-md" style="border-color: ${ACCENT_BLUE}; background-color: rgba(59, 130, 246, 0.05);">
+                        <strong>Avoid Mind-Reading:</strong> Do not guess their need. Force them to articulate the final step: "Tell me, using 'I need,' what solution you are asking for."
+                    </li>
+                </ul>
+            `,
+            guide_boundaries: `
+                <h3 class="text-2xl font-extrabold mb-4" style="color: ${ACCENT_GOLD};">Home Guide: Reinforcing Strong Boundaries</h3>
+                <p class="text-gray-700 mb-4">Project U emphasizes that 'No' is a complete sentence. You must support their ability to assert their autonomy, which builds self-trust and confidence:</p>
+                <ul class="list-none space-y-4 mt-4 text-gray-700">
+                    <li class="p-3 border-l-4 rounded-md" style="border-color: ${ACCENT_GOLD}; background-color: rgba(218, 165, 32, 0.05);">
+                        <strong>Respect Their Space:</strong> When they retreat to their "calming corner," respect the boundary. Give them 15 minutes before approaching. This affirms their autonomy.
+                    </li>
+                    <li class="p-3 border-l-4 rounded-md" style="border-color: ${ACCENT_GOLD}; background-color: rgba(218, 165, 32, 0.05);">
+                        <strong>Model Boundaries:</strong> Practice setting your own healthy limits at home. (Example: "I can help you with homework in 10 minutes, but I need 10 minutes of quiet time first.")
+                    </li>
+                    <li class="p-3 border-l-4 rounded-md" style="border-color: ${ACCENT_GOLD}; background-color: rgba(218, 165, 32, 0.05);">
+                        <strong>Validate Resistance:</strong> If they say 'No' to you, respond positively: "Thank you for using your Boundary Script. Now let's discuss when a good time *would* be." This rewards the communication skill, not the compliance.
+                    </li>
+                </ul>
+            `,
+            workshops: `
+                <h3 class="text-2xl font-extrabold mb-4" style="color: ${ACCENT_GOLD};">Parent Wellness Workshop Schedule</h3>
+                <p class="text-gray-700 mb-6">These free sessions are designed to equip you with Co-Regulation strategies, helping you reinforce Project U principles at home and mitigating parental burnout.</p>
+                
+                <div class="space-y-3">
+                    <div class="p-3 border rounded-md" style="border-color: ${PRIMARY_COLOR};">
+                        <strong>Session 1: Parental Co-Regulation (Oct 29)</strong> - Learning to manage your own stress to model stability for your child.
+                    </div>
+                    <div class="p-3 border rounded-md" style="border-color: ${PRIMARY_COLOR};">
+                        <strong>Session 2: Boundary Enforcement (Nov 12)</strong> - Scripts and strategies for setting and maintaining healthy limits without conflict.
+                    </div>
+                    <div class="p-3 border rounded-md" style="border-color: ${PRIMARY_COLOR};">
+                        <strong>Session 3: The Trauma-Informed Home (Dec 3)</strong> - Understanding how to create a predictable, safe environment to support healing.
+                    </div>
+                </div>
+                <p class="text-gray-600 mt-6 text-sm">
+                    All workshops are held virtually. Links will be provided by your school's Climate Team one week prior to the session.
+                </p>
+            `
+        };
+
+        var contentContainer = document.getElementById('content-container');
+        var tabSummary = document.getElementById('tab-summary');
+        var tabHomeGuide = document.getElementById('tab-home-guide');
+        var tabWorkshops = document.getElementById('tab-workshops');
+        
+        // Parent Log Elements
+        var parentLogForm = document.getElementById('parent-log-form');
+        var parentLogHistoryContainer = document.getElementById('parent-log-history');
+        var logMessageElement = document.getElementById('log-message');
+        
+        // Data Storage Key
+        var PARENT_STORAGE_KEY = 'project_u_parent_log';
+        
+        // --- LOGIC FOR PARENT DATA ---
+        
+        function loadParentEntries() {
+            try {
+                var entries = localStorage.getItem(PARENT_STORAGE_KEY);
+                return entries ? JSON.parse(entries) : [];
+            } catch (e) {
+                console.error("Error loading parent entries from localStorage:", e);
+                return [];
+            }
+        }
+
+        function saveParentEntries(entries) {
+            try {
+                localStorage.setItem(PARENT_STORAGE_KEY, JSON.stringify(entries));
+            } catch (e) {
+                console.error("Error saving parent entries to localStorage:", e);
+            }
+        }
+
+        async function sendMetricsToServer(data) {
+            try {
+                // Placeholder: Secure endpoint for metrics collection (Replace with actual endpoint)
+                var response = await fetch('/api/log-parent-metrics', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                });
+
+                if (response.ok) {
+                    return true;
+                } else {
+                    return false;
+                }
+            } catch (error) {
+                console.error("Metrics submission failed:", error);
+                return false;
+            }
+        }
+
+        function renderParentHistory() {
+            var entries = loadParentEntries()
+                .sort(function(a, b) { return new Date(b.date) - new Date(a.date); }) // Sort newest first
+                .slice(0, 3); // Show last 3 entries concisely
+
+            parentLogHistoryContainer.innerHTML = '';
+            
+            if (entries.length === 0) {
+                parentLogHistoryContainer.innerHTML = '<p class="text-center text-gray-500 text-sm">No parent entries saved yet.</p>';
+                return;
+            }
+
+            entries.forEach(function(entry) {
+                var entryDiv = document.createElement('div');
+                entryDiv.className = 'border rounded-lg p-3 shadow-sm text-sm';
+                entryDiv.style.borderColor = PRIMARY_COLOR;
+                entryDiv.innerHTML = `
+                    <p class="text-xs font-semibold" style="color: ${PRIMARY_COLOR};">${entry.date}</p>
+                    <p class="mt-1"><strong style="color: ${ACCENT_GOLD};">Meals Cooked:</strong> ${entry.mealsCooked}/${entry.goalHomeMeals}</p>
+                    <p><strong style="color: ${ACCENT_BLUE};">Co-Reg Action:</strong> ${entry.action}</p>
+                    <p><strong style="color: ${ACCENT_GREEN};">Outcome:</strong> ${entry.outcome}/10</p>
+                    <p class="text-xs mt-1 italic text-gray-600">Goal: ${entry.personalGoal || 'N/A'}</p>
+                `;
+                parentLogHistoryContainer.appendChild(entryDiv);
+            });
+        }
+        
+        parentLogForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            var form = e.target;
+            var date = form['log-date'].value;
+            var escalation = parseInt(form['child-escalation'].value);
+            var action = form['parent-action'].value;
+            var outcome = parseInt(form['outcome'].value);
+            
+            // QoL/Goal Data Extraction
+            var mealsCooked = parseInt(form['meals-cooked'].value);
+            var mealsFamily = parseInt(form['meals-family'].value);
+            var goalHomeMeals = parseInt(form['goal-home-meals'].value);
+            var nutritionalGoals = form['nutritional-goals'].value.trim();
+            var personalGoal = form['personal-goal'].value.trim();
+            var scholarGoal = form['scholar-goal'].value.trim();
+            var habitChange = form['habit-change'].value.trim();
+            
+            // Holistic Fulfillment Metrics
+            var feltPurpose = parseInt(form['felt-purpose'].value);
+            var familyCohesion = parseInt(form['family-cohesion'].value);
+            var overallFulfillment = parseInt(form['overall-fulfillment'].value);
+
+
+            if (!date || action === "") {
+                logMessageElement.textContent = "Please ensure Date and Co-Regulation Action are selected.";
+                return;
+            }
+
+            var newEntry = {
+                id: Date.now(),
+                date: date,
+                escalation: escalation,
+                action: action,
+                outcome: outcome,
+                mealsCooked: mealsCooked,
+                mealsFamily: mealsFamily,
+                goalHomeMeals: goalHomeMeals,
+                nutritionalGoals: nutritionalGoals,
+                personalGoal: personalGoal,
+                scholarGoal: scholarGoal,
+                habitChange: habitChange,
+                feltPurpose: feltPurpose, // Holistic Metric
+                familyCohesion: familyCohesion, // Holistic Metric
+                overallFulfillment: overallFulfillment // Holistic Metric
+            };
+
+            // 1. Save locally
+            var entries = loadParentEntries();
+            entries.push(newEntry);
+            saveParentEntries(entries);
+            
+            // 2. Send to server for metrics
+            var success = await sendMetricsToServer(newEntry);
+            
+            if (success) {
+                logMessageElement.textContent = "Log saved successfully! Data sent to AFC Metrics.";
+            } else {
+                 logMessageElement.textContent = "Log saved locally. (Metrics server response pending, check network).";
+            }
+            
+            // Reset Co-Regulation fields only for next incident tracking
+            form['child-escalation'].value = 5;
+            form['parent-action'].value = "";
+            form['outcome'].value = 5; 
+            
+            renderParentHistory();
+            
+            // Set current date input max value
+            var today = new Date().toISOString().split('T')[0];
+            document.getElementById('log-date').max = today;
+            document.getElementById('log-date').value = today;
+        });
+        
+        // --- INTERACTIVE TAB LOGIC ---
+
+        // Initial load function
+        function renderContent(key, isGuide = false) {
+            contentContainer.innerHTML = contentData[key];
+            
+            // Update tabs state
+            tabSummary.classList.remove('active');
+            tabHomeGuide.classList.remove('active');
+            tabWorkshops.classList.remove('active');
+            
+            [tabSummary, tabHomeGuide, tabWorkshops].forEach(function(btn) {
+                btn.style.backgroundColor = 'white';
+                btn.style.color = PRIMARY_COLOR;
+            });
+
+            if (key === 'summary') {
+                tabSummary.classList.add('active');
+            } else if (isGuide) {
+                tabHomeGuide.classList.add('active');
+            } else if (key === 'workshops') {
+                tabWorkshops.classList.add('active');
+            }
+        }
+
+        // --- Event Listeners ---
+        
+        // Tab Listeners
+        tabSummary.addEventListener('click', function() { renderContent('summary'); });
+        tabHomeGuide.addEventListener('click', function() {
+            // Default view for guide tab is the stability section, as it's the first skill.
+            renderContent('guide_stability', true); 
+        });
+        tabWorkshops.addEventListener('click', function() { renderContent('workshops'); });
+
+        // Result Card Listeners (Triggers the Home Application Guide view)
+        document.querySelectorAll('.result-card').forEach(function(card) {
+            card.addEventListener('click', function() {
+                var guideKey = this.getAttribute('data-guide');
+                renderContent(`guide_${guideKey}`, true);
+                // Also highlight the Home Guide tab when a card is clicked
+                tabHomeGuide.classList.add('active');
+            });
+        });
+
+        // Initial render
+        document.addEventListener('DOMContentLoaded', function() {
+            renderContent('summary');
+            renderParentHistory();
+             // Set current date input max value
+            var today = new Date().toISOString().split('T')[0];
+            document.getElementById('log-date').max = today;
+            document.getElementById('log-date').value = today;
+        });
+    </script>
+</body>
+</html>
